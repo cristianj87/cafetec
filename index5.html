@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Tec - Tu espacio en el campus</title>
+    <link rel="stylesheet" href="estilos2.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 id="titulo-principal">☕ Café Tec</h1>
+            <p>El mejor café y ambiente para estudiar en el campus.</p>
+        </div>
+    </header>
+
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#horario">Horario</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="datos.xml" target="_blank" class="xml-link">Ver Catálogo XML</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="intro" class="section-box">
+            <h2>Nuestra Especialidad</h2>
+            <p>Descubre nuestro café de origen y nuestros snacks caseros.</p>
+            <img src="Cafeteria01.jpg" alt="Ambiente acogedor de Café Tec" width="300" class="responsive-img">
+        </section>
+
+        <section id="horario" class="section-box">
+            <h2 class="section-title">⏰ Nuestro Horario</h2>
+            <p>Siempre listos para atender a la comunidad estudiantil.</p>
+            <ul>
+                <li>**Lunes a Viernes:** 7:00 AM - 9:00 PM</li>
+                <li>**Sábados:** 9:00 AM - 3:00 PM</li>
+                <li>**Domingos:** Cerrado</li>
+            </ul>
+        </section>
+
+        <section id="menu" class="section-box layout-grid">
+            <h2 class="section-title">Menú Destacado</h2>
+            
+            <div class="menu-col">
+                <h3>Bebidas Calientes</h3>
+                <ul>
+                    <li>Americano Clásico</li>
+                    <li>Latte Vainilla</li>
+                    <li>Capuccino Extra</li>
+                </ul>
+            </div>
+
+            <div class="menu-col">
+                <h3>Snacks</h3>
+                <ol>
+                    <li>Muffin de Arándano</li>
+                    <li>Panini de Pavo y Queso</li>
+                    <li>Galleta de Avena</li>
+                </ol>
+            </div>
+
+            <div class="full-width">
+                <h3>Precios Estándar</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio (Chico)</th>
+                            <th>Precio (Grande)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Café del Día</td>
+                            <td>$25</td>
+                            <td>$35</td>
+                        </tr>
+                        <tr class="promo-row">
+                            <td>Té de Frutas</td>
+                            <td>$20</td>
+                            <td>$30</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="ubicacion" class="section-box">
+            <h2>Encuéntranos</h2>
+            <p>Estamos ubicados en el centro del campus, ¡junto a la biblioteca!</p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1482.0116061593103!2d-106.42197514677183!3d31.71926085475457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86e75dc249fd3e4b%3A0x58a769357165487b!2sTecNM%20-%20Campus%20Cd.%20Ju%C3%A1rez!5e0!3m2!1ses-419!2smx!4v1761849488395!5m2!1ses-419!2smx" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </section>
+
+
+        <section id="contacto" class="section-box">
+            <h2 class="section-title">Contáctanos</h2>
+            <form id="contact-form" method="POST">
+                
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
+                
+                <label for="correo">Correo Electrónico:</label>
+                <input type="email" id="correo" name="correo" required placeholder="ejemplo@tecnm.mx">
+                
+                <label for="asunto">Asunto:</label>
+                <select id="asunto" name="asunto" required>
+                    <option value="">Selecciona un asunto</option>
+                    <option value="pedido">Pedido especial</option>
+                    <option value="sugerencia">Sugerencia</option>
+                    <option value="otro">Otro</option>
+                </select>
+                
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe tu mensaje (Mínimo 10 caracteres)" pattern=".{10,}" title="El mensaje debe tener al menos 10 caracteres."></textarea>
+                
+                <button type="submit" class="submit-button">Enviar Mensaje</button>
+            </form>
+        </section>
+        <script>
+        // COMENTARIOS EN CÓDIGO: Función para manejar el envío y usar localStorage
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            // 1. Prevenir el envío normal del formulario (Evita la recarga/navegación)
+            event.preventDefault(); 
+            
+            // 2. Recolectar datos del formulario
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                correo: document.getElementById('correo').value,
+                asunto: document.getElementById('asunto').value,
+                mensaje: document.getElementById('mensaje').value,
+                fechaEnvio: new Date().toLocaleString()
+            };
+
+            // 3. Guardar los datos como una cadena JSON en localStorage
+            try {
+                // localStorage solo guarda cadenas, así que convertimos el objeto a JSON
+                localStorage.setItem('contactoCafeTec', JSON.stringify(formData));
+                
+                // 4. Mostrar una notificación al usuario y limpiar formulario
+                alert('✅ ¡Mensaje guardado localmente! (Datos almacenados en localStorage)');
+                this.reset(); // Limpia los campos del formulario
+                
+                console.log('Datos guardados en localStorage:', formData);
+
+            } catch (e) {
+                alert('⚠️ Error al intentar guardar los datos localmente. El navegador no soporta o tiene lleno el Local Storage.');
+                console.error("Error de Local Storage:", e);
+            }
+        });
+    </script>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Café Tec. Un proyecto estudiantil. | <a href="aviso.html">Aviso de Privacidad</a></p>
+        </div>
+    </footer>
+</body>
+</html>
